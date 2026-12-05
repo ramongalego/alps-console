@@ -47,6 +47,7 @@ export function useQuery<TData, TVars extends object = object>(
   if (currentData !== undefined && currentData !== previousData) {
     setPreviousData(currentData);
   }
+  const showingPreviousData = currentData === undefined && loading;
 
   const refetch = (nextVariables?: TVars, replace = false) => {
     const merged = replace
@@ -64,8 +65,8 @@ export function useQuery<TData, TVars extends object = object>(
 
   return {
     loading,
-    errors: entry?.errors ?? NO_ERRORS,
-    data: currentData ?? (loading ? previousData : undefined),
+    errors: showingPreviousData ? NO_ERRORS : (entry?.errors ?? NO_ERRORS),
+    data: showingPreviousData ? previousData : currentData,
     refetch,
     reset,
   };
