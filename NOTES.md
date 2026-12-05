@@ -10,7 +10,7 @@ MSW is pinned to 2.x because version 3 removed APIs the provided handlers use. E
 
 ## Race conditions
 
-Each query and variables combination has its own cache entry, and a hook only reads the entry for its current variables. A late response still lands, but in its own entry, which nothing on screen is reading. When the same entry is fetched again (refetch or invalidation), the older request is aborted, and aborted requests never write. This all lives in `data/cache.ts` and `useQuery`, not in components. The test covers this case.
+Each query and variables combination has its own cache entry, and a hook only reads the entry for its current variables, so a late response lands in an entry nothing on screen is reading. When the same entry is fetched again, the older request is aborted, and aborted requests never write. This lives in `data/cache.ts` and `useQuery`, not in components, and the test covers it.
 
 ## Tenant scoping
 
