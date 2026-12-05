@@ -7,6 +7,7 @@ import {
 import { ErrorList } from '../components/ErrorList';
 import { Pagination } from '../components/Pagination';
 import { useTenantQuery } from '../tenant/useTenantQuery';
+import { deviceHistoryKey } from './queryKeys';
 
 const PAGE_SIZE = 5;
 
@@ -18,7 +19,7 @@ export function DeviceHistory({ deviceId }: { deviceId: string }) {
     {
       variables: { deviceId, page, pageSize: PAGE_SIZE },
       fetchFirst: true,
-      queryKey: `device-history:${deviceId}`,
+      queryKey: deviceHistoryKey(deviceId),
     },
   );
 

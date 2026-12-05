@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { DEVICE_DETAIL, type DeviceDetailData, type DeviceDetailVars } from '../api/operations';
 import { ErrorList } from '../components/ErrorList';
 import { useTenantQuery } from '../tenant/useTenantQuery';
+import { DeviceActions } from './DeviceActions';
+import { deviceDetailKey } from './queryKeys';
 
 const UNAVAILABLE = 'Unavailable';
 
@@ -11,7 +13,7 @@ export function DeviceDetail({ deviceId }: { deviceId: string }) {
     {
       variables: { deviceId },
       fetchFirst: true,
-      queryKey: `device-detail:${deviceId}`,
+      queryKey: deviceDetailKey(deviceId),
     },
   );
 
@@ -40,6 +42,8 @@ export function DeviceDetail({ deviceId }: { deviceId: string }) {
           </ul>
         </div>
       )}
+
+      {device && <DeviceActions deviceId={deviceId} state={device.state} />}
 
       {device && (
         <dl className="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1 text-sm">

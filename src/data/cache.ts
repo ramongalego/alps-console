@@ -108,6 +108,14 @@ export function resetQueries(queryKey: string) {
   }
 }
 
+export function updateQueryData(queryKey: string, updater: (data: unknown) => unknown) {
+  for (const [key, entry] of entries) {
+    if (entry.queryKey === queryKey && entry.data !== undefined) {
+      setEntry(key, { data: updater(entry.data) });
+    }
+  }
+}
+
 export function clearCache() {
   inFlight.forEach(({ controller }) => controller.abort());
   inFlight.clear();

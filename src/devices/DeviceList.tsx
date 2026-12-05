@@ -5,16 +5,11 @@ import { ErrorList } from '../components/ErrorList';
 import { Pagination } from '../components/Pagination';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { useTenantQuery } from '../tenant/useTenantQuery';
+import { DEVICE_STATES } from './deviceStates';
+import { DEVICE_LIST_KEY } from './queryKeys';
 
 const PAGE_SIZE = 10;
 const SEARCH_DEBOUNCE_MS = 300;
-
-const STATE_OPTIONS = [
-  { id: 1, name: 'ENROLLED' },
-  { id: 2, name: 'ACTIVE' },
-  { id: 3, name: 'LOCKED' },
-  { id: 4, name: 'RELEASED' },
-];
 
 function searchVariables(search: string): Pick<ListDevicesVars, 'imei' | 'serialNumber'> {
   const term = search.trim();
@@ -45,7 +40,7 @@ export function DeviceList({ selectedDeviceId, onSelect }: DeviceListProps) {
     {
       variables: { ...searchVariables(debouncedSearch), stateId, page, pageSize: PAGE_SIZE },
       fetchFirst: true,
-      queryKey: 'devices',
+      queryKey: DEVICE_LIST_KEY,
     },
   );
 
@@ -72,7 +67,7 @@ export function DeviceList({ selectedDeviceId, onSelect }: DeviceListProps) {
           }
         >
           <option value="">All states</option>
-          {STATE_OPTIONS.map((state) => (
+          {DEVICE_STATES.map((state) => (
             <option key={state.id} value={state.id}>
               {state.name}
             </option>
