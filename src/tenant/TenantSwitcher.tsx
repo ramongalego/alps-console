@@ -4,9 +4,10 @@ export function TenantSwitcher() {
   const { tenantId, setTenantId } = useTenant();
 
   return (
-    <label>
+    <label className="text-sm">
       Tenant{' '}
       <select
+        className="rounded border px-2 py-1"
         value={tenantId}
         onChange={(event) => setTenantId(event.target.value as TenantId)}
       >
