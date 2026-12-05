@@ -67,10 +67,14 @@ export function fetchQuery<TData>(
   const key = cacheKey(query, variables);
 
   const pending = inFlight.get(key);
-  if (pending) return pending.promise;
+  if (pending && !force) return pending.promise;
+  pending?.controller.abort();
 
   const entry = entries.get(key);
-  const isFresh = entry !== undefined && Date.now() - entry.fetchedAt < CACHE_TTL_MS;
+  const isFresh =
+    entry !== undefined &&
+    entry.errors.length === 0 &&
+    Date.now() - entry.fetchedAt < CACHE_TTL_MS;
   if (isFresh && !force) return Promise.resolve();
 
   const controller = new AbortController();
