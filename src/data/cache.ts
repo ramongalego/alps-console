@@ -107,3 +107,12 @@ export function resetQueries(queryKey: string) {
     if (entry.queryKey === queryKey) resetQuery(key);
   }
 }
+
+export function clearCache() {
+  inFlight.forEach(({ controller }) => controller.abort());
+  inFlight.clear();
+
+  const keys = [...entries.keys()];
+  entries.clear();
+  keys.forEach(notify);
+}

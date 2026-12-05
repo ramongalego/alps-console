@@ -1,7 +1,7 @@
 import { TENANTS, useTenant, type TenantId } from './tenantContext';
 
 export function TenantSwitcher() {
-  const { tenantId, setTenantId } = useTenant();
+  const { tenantId, switchTenant } = useTenant();
 
   return (
     <label className="text-sm">
@@ -9,7 +9,7 @@ export function TenantSwitcher() {
       <select
         className="rounded border px-2 py-1"
         value={tenantId}
-        onChange={(event) => setTenantId(event.target.value as TenantId)}
+        onChange={(event) => switchTenant(event.target.value as TenantId)}
       >
         {TENANTS.map((tenant) => (
           <option key={tenant} value={tenant}>

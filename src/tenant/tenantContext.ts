@@ -6,7 +6,7 @@ export type TenantId = (typeof TENANTS)[number];
 
 type TenantContextValue = {
   tenantId: TenantId;
-  setTenantId: (tenantId: TenantId) => void;
+  switchTenant: (tenantId: TenantId) => void;
 };
 
 export const TenantContext = createContext<TenantContextValue | null>(null);
