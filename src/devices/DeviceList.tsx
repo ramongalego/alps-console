@@ -22,7 +22,12 @@ function searchVariables(search: string): Pick<ListDevicesVars, 'imei' | 'serial
   return /^\d+$/.test(term) ? { imei: term } : { serialNumber: term };
 }
 
-export function DeviceList() {
+type DeviceListProps = {
+  selectedDeviceId: string | null;
+  onSelect: (deviceId: string) => void;
+};
+
+export function DeviceList({ selectedDeviceId, onSelect }: DeviceListProps) {
   const [search, setSearch] = useState('');
   const [stateId, setStateId] = useState<number | undefined>(undefined);
   const debouncedSearch = useDebouncedValue(search, SEARCH_DEBOUNCE_MS);
@@ -93,7 +98,12 @@ export function DeviceList() {
           </thead>
           <tbody>
             {devices.map((device) => (
-              <DeviceRow key={device.id} device={device} />
+              <DeviceRow
+                key={device.id}
+                device={device}
+                selected={device.id === selectedDeviceId}
+                onSelect={onSelect}
+              />
             ))}
           </tbody>
         </table>
@@ -112,11 +122,20 @@ export function DeviceList() {
   );
 }
 
-function DeviceRow({ device }: { device: Device }) {
+type DeviceRowProps = {
+  device: Device;
+  selected: boolean;
+  onSelect: (deviceId: string) => void;
+};
+
+function DeviceRow({ device, selected, onSelect }: DeviceRowProps) {
   const primaryImei = device.IMEIs.find((imei) => imei.isPrimary)?.imei ?? '—';
 
   return (
-    <tr className="border-b">
+    <tr
+      className={`cursor-pointer border-b ${selected ? 'bg-blue-50' : 'hover:bg-gray-50'}`}
+      onClick={() => onSelect(device.id)}
+    >
       <td className="py-2">{device.serialNumber}</td>
       <td>{primaryImei}</td>
       <td>{device.modelMarketingName}</td>
