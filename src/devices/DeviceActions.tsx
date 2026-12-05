@@ -6,7 +6,6 @@ import {
 import type { State } from '../api/types';
 import { ErrorList } from '../components/ErrorList';
 import { useTenantQuery } from '../tenant/useTenantQuery';
-import { deviceActionsKey } from './queryKeys';
 import { useAssignAction } from './useAssignAction';
 
 type DeviceActionsProps = {
@@ -20,7 +19,6 @@ export function DeviceActions({ deviceId, state }: DeviceActionsProps) {
     {
       variables: { stateId: String(state.id) },
       fetchFirst: true,
-      queryKey: deviceActionsKey(deviceId),
     },
   );
   const { assignAction, loading, errors } = useAssignAction(deviceId);

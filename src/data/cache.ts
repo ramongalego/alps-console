@@ -8,6 +8,8 @@ export type CacheEntry = {
   loading: boolean;
   fetchedAt: number;
   queryKey: string | undefined;
+  query: string;
+  variables: object;
 };
 
 type InFlightRequest = {
@@ -21,6 +23,8 @@ const EMPTY_ENTRY: CacheEntry = {
   loading: false,
   fetchedAt: 0,
   queryKey: undefined,
+  query: '',
+  variables: {},
 };
 
 const entries = new Map<string, CacheEntry>();
@@ -78,7 +82,7 @@ export function fetchQuery<TData>(
   if (isFresh && !force) return Promise.resolve();
 
   const controller = new AbortController();
-  setEntry(key, { loading: true, queryKey });
+  setEntry(key, { loading: true, queryKey, query, variables });
 
   const promise = request<TData>(query, variables, controller.signal)
     .then(({ data, errors }) => {
@@ -113,6 +117,16 @@ export function updateQueryData(queryKey: string, updater: (data: unknown) => un
     if (entry.queryKey === queryKey && entry.data !== undefined) {
       setEntry(key, { data: updater(entry.data) });
     }
+  }
+}
+
+export function invalidateQueries(queryKey: string) {
+  for (const [key, entry] of entries) {
+    if (entry.queryKey !== queryKey) continue;
+
+    const isOnScreen = (listeners.get(key)?.size ?? 0) > 0;
+    if (isOnScreen) fetchQuery(entry.query, entry.variables, { queryKey, force: true });
+    else setEntry(key, { fetchedAt: 0 });
   }
 }
 

@@ -6,10 +6,10 @@ import {
   type ListDevicesData,
 } from '../api/operations';
 import type { Action, State } from '../api/types';
-import { updateQueryData } from '../data/cache';
+import { invalidateQueries, updateQueryData } from '../data/cache';
 import { useTenantMutation } from '../tenant/useTenantMutation';
 import { stateById } from './deviceStates';
-import { DEVICE_LIST_KEY, deviceDetailKey } from './queryKeys';
+import { DEVICE_LIST_KEY, deviceDetailKey, deviceHistoryKey } from './queryKeys';
 
 function setCachedDeviceState(deviceId: string, state: State) {
   updateQueryData(deviceDetailKey(deviceId), (data) => {
@@ -41,9 +41,13 @@ export function useAssignAction(deviceId: string) {
 
     try {
       await mutateData({ deviceId, actionId: action.id });
+      invalidateQueries(deviceHistoryKey(deviceId));
     } catch {
       setCachedDeviceState(deviceId, currentState);
+      invalidateQueries(DEVICE_LIST_KEY);
     }
+
+    invalidateQueries(deviceDetailKey(deviceId));
   };
 
   return { assignAction, loading, errors };
